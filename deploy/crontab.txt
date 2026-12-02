@@ -1,0 +1,8 @@
+# Install on the EC2 server with: crontab deploy/crontab.txt
+# Times are UTC. Fields: minute hour day-of-month month day-of-week command
+
+# Deploy: check for a new image every 5 minutes
+*/5 * * * * sh $HOME/grad-tracker/deploy/deploy.sh >> $HOME/deploy.log 2>&1
+
+# Fetch: pull new listings from Reed at 06:15 every day
+15 6 * * * cd $HOME/grad-tracker && docker compose -f docker-compose.prod.yml run --rm app python -m app.jobs.fetch_listings >> $HOME/fetch.log 2>&1
