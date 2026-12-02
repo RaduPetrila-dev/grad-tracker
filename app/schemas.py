@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 Sector = Literal["pharma", "psychology"]
 
 class ListingOut(BaseModel):
-    """The shape of one listings in every API response."""
+    """The shape of one listing in every API response."""
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -31,7 +31,7 @@ class ListingPage(BaseModel):
     items: list[ListingOut]
 
 class ListingCreate(BaseModel):
-    """The body of POST /api/listings. Pydantic rejects bad inpit with a 422 before code runs"""
+    """The body of POST /api/listings. Pydantic rejects bad input with a 422 before code runs"""
 
     sector: Sector
     title: str = Field(min_length=3, max_length=300)

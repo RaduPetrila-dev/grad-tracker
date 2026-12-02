@@ -15,10 +15,10 @@ LATENCY = Histogram(
     "http_request_duration_seconds", "Time spent handling a request", ["method", "route"]
 )
 LAST_FETCH = Gauge(
-    "grad_tracker_last_successful_fetch_timestamp_seconds", "Unix time of the last succesful fetch job, 0 if none",
+    "grad_tracker_last_successful_fetch_timestamp_seconds", "Unix time of the last successful fetch job, 0 if none",
 )
 LISTINGS = Gauge(
-    "grad_tracker_listings", "Listings storedy, by sector", ["sector"]
+    "grad_tracker_listings", "Listings stored, by sector", ["sector"]
 )
 
 class MetricsMiddleware(BaseHTTPMiddleware):

@@ -15,7 +15,7 @@ from app.main import app
 ADMIN = {"X-API-KEY": "test-key"}
 
 @pytest.fixture(autouse=True)
-def fesh_database():
+def fresh_database():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     yield
@@ -37,7 +37,7 @@ def make_listing(client):
         }
         body.update(overrides)
         response = client.post("api/listings", json=body, headers=ADMIN)
-        assert response.status_code == 201, response.txt
+        assert response.status_code == 201, response.text
         return response.json()
     return _make
 

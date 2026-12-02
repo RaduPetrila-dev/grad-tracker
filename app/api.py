@@ -10,7 +10,7 @@ from app.schemas import ListingCreate, ListingOut, ListingPage, Sector, Stats
 
 router = APIRouter(prefix="/api", tags=["listings"])
 
-def required_admin(x_api_key: str = Header(default="")) -> None:
+def require_admin(x_api_key: str = Header(default="")) -> None:
     if not secrets.compare_digest(x_api_key, settings.admin_api_key):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid API key")
 
@@ -38,7 +38,7 @@ def read_listing(listing_id: int, db: Session = Depends(get_db)):
     "/listings",
     response_model=ListingOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[Depends(required_admin)],
+    dependencies=[Depends(require_admin)],
 )
 def add_listing(body: ListingCreate, db: Session = Depends(get_db)):
     listing = crud.create_listing(db, body)
@@ -48,7 +48,7 @@ def add_listing(body: ListingCreate, db: Session = Depends(get_db)):
 @router.delete(
     "/listings/{listing_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    dependencies=[Depends(required_admin)],
+    dependencies=[Depends(require_admin)],
 )
 def remove_listing(listing_id: int, db: Session = Depends(get_db)):
     listing = crud.get_listing(db, listing_id)

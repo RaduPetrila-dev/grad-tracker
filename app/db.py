@@ -8,7 +8,7 @@ engine = create_engine(settings.database_url, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 class Base(DeclarativeBase):
-    """Parent Class for every table model"""
+    """Parent class for every table model"""
 
 def get_db():
     """FastAPI dependency: opens one database session per request and always closes the session"""

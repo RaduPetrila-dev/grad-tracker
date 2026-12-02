@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/radupetrila-dev/grad-tracker:latest #new addition
+    image: ghcr.io/radupetrila-dev/grad-tracker:latest
     env_file: .env
     ports:
       - "80:8000"
