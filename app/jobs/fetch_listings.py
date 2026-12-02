@@ -92,7 +92,7 @@ def run(client: httpx.Client, api_key: str, pause: float = DETAIL_PAUSE_SECONDS)
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if not settings.reed_api_key:
-        log.error('Set REED_API_KEY in .env firs')
+        log.error('Set REED_API_KEY in .env first')
         return 1
     with httpx.Client() as client:
         result = run(client, settings.reed_api_key)

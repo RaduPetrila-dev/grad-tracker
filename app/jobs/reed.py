@@ -27,7 +27,7 @@ def salary_type(record: dict) -> str | None:
     return value.strip().lower()[:20]
 
 
-def parse_data(value: str | None) -> datetime | None:
+def parse_date(value: str | None) -> datetime | None:
     if not value:
         return None
     return datetime.strptime(value, "%d/%m/%Y").replace(tzinfo=timezone.utc)
@@ -43,6 +43,6 @@ def to_listing(result: dict, sector: str) -> dict:
         "url": result["jobUrl"],
         "salary_min": result.get("minimumSalary"),
         "salary_max": result.get("maximumSalary"),
-        "posted_at": parse_data(result.get("date")),
+        "posted_at": parse_date(result.get("date")),
     }
 
